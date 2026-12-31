@@ -21,7 +21,7 @@
 #define CYAN "\033[1;36m"
 #define RED "\033[1;31m"
 #define MAGENTA "\033[1;35m"
-typedef struct { char *name; int is_dir; int is_link; } Entry;
+typedef struct { char *name; int is_dir; int is_link; int is_exec; } Entry;
 static int show_hidden = 0, use_color = 0, max_depth = -1;
 static int compare_entries(const void *a, const void *b) {
  const Entry *x=(const Entry *)a,*y=(const Entry *)b;
@@ -41,11 +41,7 @@ static int has_extension(const char *name,const char *extensions) {
 }
 static const char *entry_color(const Entry *e) {
  if(e->is_dir)return YELLOW;if(e->is_link)return CYAN;
-#ifdef _WIN32
- if(has_extension(e->name,".exe .com .bat .cmd .ps1"))return GREEN;
-#else
- if(access(e->name,X_OK)==0)return GREEN;
-#endif
+ if(e->is_exec)return GREEN;
  if(has_extension(e->name,".zip .7z .rar .tar .gz .bz2 .xz"))return RED;
  if(has_extension(e->name,".png .jpg .jpeg .gif .bmp .webp .ico"))return MAGENTA;
  if(has_extension(e->name,".mp3 .wav .flac .ogg .aac"))return CYAN;
@@ -68,10 +64,16 @@ static int read_entries(const char *path,Entry **out,size_t *out_count) {
   if(!strcmp(item->d_name,".")||!strcmp(item->d_name,".."))continue;
   if(!show_hidden&&item->d_name[0]=='.')continue;
   char *full=join_path(path,item->d_name);if(!full){fprintf(stderr,"wood: out of memory\n");closedir(d);free_entries(e,n);return 0;}
-  struct stat st;int ok=lstat(full,&st)==0;free(full);if(!ok)continue;
+  struct stat st;int ok=lstat(full,&st)==0;if(!ok){free(full);continue;}
   if(n==cap){size_t next=cap?cap*2:16;Entry *g=(Entry *)realloc(e,next*sizeof(*e));if(!g){fprintf(stderr,"wood: out of memory\n");closedir(d);free_entries(e,n);return 0;}e=g;cap=next;}
   e[n].name=strdup(item->d_name);if(!e[n].name){fprintf(stderr,"wood: out of memory\n");closedir(d);free_entries(e,n);return 0;}
-  e[n].is_link=S_ISLNK(st.st_mode);e[n].is_dir=S_ISDIR(st.st_mode);++n;
+  e[n].is_link=S_ISLNK(st.st_mode);e[n].is_dir=S_ISDIR(st.st_mode);
+#ifdef _WIN32
+  e[n].is_exec=has_extension(item->d_name,".exe .com .bat .cmd .ps1");
+#else
+  e[n].is_exec=access(full,X_OK)==0;
+#endif
+  free(full);++n;
  }
  closedir(d);qsort(e,n,sizeof(*e),compare_entries);*out=e;*out_count=n;return 1;
 }
