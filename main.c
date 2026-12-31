@@ -9,6 +9,11 @@
 #include <sys/types.h>
 #include <ctype.h>
 #ifdef _WIN32
+/* MinGW does not consistently expose POSIX lstat/S_ISLNK. */
+#define lstat stat
+#ifndef S_ISLNK
+#define S_ISLNK(mode) 0
+#endif
 #include <io.h>
 #define isatty _isatty
 #define fileno _fileno
@@ -40,7 +45,8 @@ static int has_extension(const char *name,const char *extensions) {
  return 0;
 }
 static const char *entry_color(const Entry *e) {
- if(e->is_dir)return YELLOW;if(e->is_link)return CYAN;
+ if(e->is_dir)return YELLOW;
+ if(e->is_link)return CYAN;
  if(e->is_exec)return GREEN;
  if(has_extension(e->name,".zip .7z .rar .tar .gz .bz2 .xz"))return RED;
  if(has_extension(e->name,".png .jpg .jpeg .gif .bmp .webp .ico"))return MAGENTA;
@@ -78,7 +84,9 @@ static int read_entries(const char *path,Entry **out,size_t *out_count) {
  closedir(d);qsort(e,n,sizeof(*e),compare_entries);*out=e;*out_count=n;return 1;
 }
 static void print_tree(const char *path,const char *prefix,int depth) {
- if(max_depth>=0&&depth>max_depth)return;Entry *e=NULL;size_t n=0;if(!read_entries(path,&e,&n))return;
+ if(max_depth>=0&&depth>max_depth)return;
+ Entry *e=NULL;size_t n=0;
+ if(!read_entries(path,&e,&n))return;
  for(size_t i=0;i<n;++i){
   int last=i+1==n;printf("%s%s",prefix,last?"\x60-- ":"|-- ");print_entry_name(&e[i]);putchar('\n');
   if(e[i].is_dir&&(max_depth<0||depth<max_depth)){
