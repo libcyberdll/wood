@@ -1,6 +1,6 @@
 # Wood
 
-A colored, recursive directory tree viewer written in C.
+A colored, recursive directory tree viewer for files and directories, written in C.
 
 ## Build
 
@@ -17,7 +17,7 @@ The Windows build produces `wood.exe`; the Linux build produces `wood`.
 wood [OPTIONS] [DIRECTORY]
 ```
 
-If no directory is given, the current directory is used.
+If no directory is given, the current directory is used. When running the Windows build through CMD, you can also provide a Windows path, such as `C:\Users\Name`.
 
 | Option | Description |
 | --- | --- |
