@@ -99,7 +99,7 @@ static void print_tree(const char *path,const char *prefix,int depth) {
  free_entries(e,n);
 }
 static void print_help(const char *p){
- printf("Usage: %s [OPTIONS] [DIRECTORY]\\n\\n",p);
+ printf("Usage: %s [OPTIONS] [DIRECTORY]\n\n",p);
  puts("Display a colored, recursive tree of files and directories.");
  puts("Entries are sorted alphabetically. Hidden entries are skipped by default.");
  puts("");
@@ -117,13 +117,13 @@ static void print_help(const char *p){
  puts("  Cyan    Symbolic links and audio files");
  puts("");
  puts("Examples:");
- printf("  %s                         Show the current directory\\n",p);
- printf("  %s /c/Users/Example        Show a specific directory\\n",p);
- printf("  %s -a                      Include hidden entries\\n",p);
- printf("  %s -L 2                    Show up to two directory levels\\n",p);
- printf("  %s --color=always          Force colored output\\n",p);
- printf("  %s --color=never           Disable colored output\\n",p);
- printf("  %s -a -L 3 /c/Projects     Combine options and choose a directory\\n",p);
+ printf("  %s                         Show the current directory\n",p);
+ printf("  %s /c/Users/Example        Show a specific directory\n",p);
+ printf("  %s -a                      Include hidden entries\n",p);
+ printf("  %s -L 2                    Show up to two directory levels\n",p);
+ printf("  %s --color=always          Force colored output\n",p);
+ printf("  %s --color=never           Disable colored output\n",p);
+ printf("  %s -a -L 3 /c/Projects     Combine options and choose a directory\n",p);
  puts("");
  puts("Color is automatic in interactive terminals. The NO_COLOR environment");
  puts("variable disables automatic color output.");
@@ -132,7 +132,7 @@ int main(int argc,char **argv) {
  const char *root=".";int root_set=0,color_mode=0;
  for(int i=1;i<argc;++i){
   if(!strcmp(argv[i],"-a")||!strcmp(argv[i],"--all"))show_hidden=1;
-  else if(!strcmp(argv[i],"-h")||!strcmp(argv[i],"--help")){print_help(argv[0]);return 0;}
+  else if(!strcmp(argv[i],"-h")||!strcmp(argv[i],"--help")||!strcmp(argv[i],"-help")){print_help(argv[0]);return 0;}
   else if(!strcmp(argv[i],"-L")||!strcmp(argv[i],"--level")){
    if(++i>=argc){fprintf(stderr,"wood: option requires a number\n");return 2;}
    char *end=NULL;long v=strtol(argv[i],&end,10);if(!end||*end||v<0||v>100000){fprintf(stderr,"wood: invalid depth: %s\n",argv[i]);return 2;}max_depth=(int)v;
