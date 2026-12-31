@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Build script for Windows and Linux; Git checks this file out with LF endings.
 set -e
 
 CC="${CC:-gcc}"
