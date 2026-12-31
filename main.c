@@ -117,18 +117,13 @@ static void print_help(const char *p){
  puts("  Cyan    Symbolic links and audio files");
  puts("");
  puts("Examples:");
-#ifdef _WIN32
- const char *command = "./wood.exe";
-#else
- const char *command = "./wood";
-#endif
- printf("  $ %s                 Show the current directory\n",command);
- printf("  $ %s /path/to/folder Show a specific directory\n",command);
- printf("  $ %s -a              Include hidden entries\n",command);
- printf("  $ %s -L 2            Show up to two directory levels\n",command);
- printf("  $ %s --color=always  Force colored output\n",command);
- printf("  $ %s --color=never   Disable colored output\n",command);
- printf("  $ %s -a -L 3         Combine options\n",command);
+ puts("  wood                 Show the current directory");
+ puts("  wood /path/to/folder Show a specific directory");
+ puts("  wood -a              Include hidden entries");
+ puts("  wood -L 2            Show up to two directory levels");
+ puts("  wood --color=always  Force colored output");
+ puts("  wood --color=never   Disable colored output");
+ puts("  wood -a -L 3         Combine options");
  puts("");
  puts("Color is automatic in interactive terminals. The NO_COLOR environment");
  puts("variable disables automatic color output.");
