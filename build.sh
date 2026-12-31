@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 set -e
 
-CC="${CC:-gcc}"
+CC="${CC:-cc}"
 CFLAGS="${CFLAGS:--std=c11 -O2 -Wall -Wextra -pedantic}"
 
-echo "Building wood.exe..."
-$CC $CFLAGS -o wood.exe main.c
-echo "Build complete: wood.exe"
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        OUTPUT="wood.exe"
+        ;;
+    *)
+        OUTPUT="wood"
+        ;;
+esac
+
+echo "Building $OUTPUT..."
+$CC $CFLAGS -o "$OUTPUT" main.c
+echo "Build complete: $OUTPUT"
