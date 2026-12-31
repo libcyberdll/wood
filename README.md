@@ -1,8 +1,8 @@
-# Wood
+# Wood - Cross-Platform Directory Tree and File Listing Utility
 
-A colored, recursive directory tree viewer for files and directories, written in C.
+Wood is a cross-platform command-line directory tree viewer and file listing utility written in C. It displays files and directories recursively in a colored, alphabetically sorted tree on Windows and Linux.
 
-## Build
+## Build on Windows and Linux
 
 Requires GCC.
 
@@ -11,13 +11,13 @@ Requires GCC.
 
 The Windows build produces `wood.exe`; the Linux build produces `wood`.
 
-## Usage
+## Command-Line Usage
 
 ```text
 wood [OPTIONS] [DIRECTORY]
 ```
 
-If no directory is given, the current directory is used. When running the Windows build through CMD, you can also provide a Windows path, such as `C:\Users\Name`.
+If no directory is given, the current directory is used. When running the Windows build through CMD, you can also provide a Windows path, such as `C:\\Users\\Name`.
 
 | Option | Description |
 | --- | --- |
@@ -28,7 +28,7 @@ If no directory is given, the current directory is used. When running the Window
 
 Entries are sorted alphabetically. Directories are marked with a trailing `/`.
 
-## Colors
+## Terminal Colors
 
 - **Yellow:** directories
 - **Green:** executable files
