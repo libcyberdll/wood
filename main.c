@@ -99,11 +99,34 @@ static void print_tree(const char *path,const char *prefix,int depth) {
  free_entries(e,n);
 }
 static void print_help(const char *p){
- printf("Usage: %s [OPTIONS] [DIRECTORY]\n\nDisplay a colored tree of directories and files.\n\nOptions:\n",p);
- puts("  -a, --all             Include hidden entries");
- puts("  -L, --level NUM       Limit directory recursion depth");
- puts("      --color=WHEN      WHEN is auto, always, or never");
- puts("  -h, --help            Show this help");
+ printf("Usage: %s [OPTIONS] [DIRECTORY]\\n\\n",p);
+ puts("Display a colored, recursive tree of files and directories.");
+ puts("Entries are sorted alphabetically. Hidden entries are skipped by default.");
+ puts("");
+ puts("Options:");
+ puts("  -a, --all             Include hidden entries (names beginning with '.')");
+ puts("  -L, --level NUM       Limit recursion depth (0 shows only the root)");
+ puts("      --color=WHEN      Set color output: auto, always, or never");
+ puts("  -h, --help, -help     Show this help and exit");
+ puts("");
+ puts("Color legend:");
+ puts("  Yellow  Directories");
+ puts("  Green   Executable files");
+ puts("  Red     Archives");
+ puts("  Magenta Images and videos");
+ puts("  Cyan    Symbolic links and audio files");
+ puts("");
+ puts("Examples:");
+ printf("  %s                         Show the current directory\\n",p);
+ printf("  %s /c/Users/Example        Show a specific directory\\n",p);
+ printf("  %s -a                      Include hidden entries\\n",p);
+ printf("  %s -L 2                    Show up to two directory levels\\n",p);
+ printf("  %s --color=always          Force colored output\\n",p);
+ printf("  %s --color=never           Disable colored output\\n",p);
+ printf("  %s -a -L 3 /c/Projects     Combine options and choose a directory\\n",p);
+ puts("");
+ puts("Color is automatic in interactive terminals. The NO_COLOR environment");
+ puts("variable disables automatic color output.");
 }
 int main(int argc,char **argv) {
  const char *root=".";int root_set=0,color_mode=0;
